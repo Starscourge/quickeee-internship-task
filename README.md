@@ -4,6 +4,8 @@ A shop for pre-owned history, stocked by time travellers. Browse relics, fill a 
 
 **Live: https://second-hand-relics.vercel.app**
 
+**[Watch the demo](docs/demo.mp4)** (80 seconds, recorded on a phone)
+
 ![The product grid on a desktop](docs/listing.png)
 
 Nothing is for sale. The objects are real and photographed by museums; the brands, prices and payments are made up.
