@@ -1,0 +1,35 @@
+.page { max-width: 1080px; margin: 0 auto; padding: 8px var(--gutter) 60px; }
+.page > h1 { font-size: clamp(38px, 9vw, 76px); margin: 4px 0 24px; }
+.page h2 { font-size: 22px; margin: 28px 0 12px; }
+.form { max-width: 480px; }
+.form label { font-weight: 700; display: block; margin-bottom: 6px; }
+.form > div { display: flex; gap: 8px; }
+.form input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 12px; text-transform: uppercase; font-weight: 700; }
+.form input::placeholder { text-transform: none; font-weight: 400; color: var(--muted); opacity: 1; }
+.form input[aria-invalid='true'] { border-color: var(--bad); }
+.error { color: var(--bad); font-weight: 650; min-height: 24px; padding-top: 6px; }
+.none { color: var(--muted); }
+.list { display: grid; gap: 16px; }
+.ticket { --c: #ffe27a; display: grid; grid-template-columns: 112px minmax(0, 1fr); background: var(--c); border-radius: var(--radius); position: relative; }
+.ticket:nth-child(3n + 2) { --c: #ff9ec7; }
+.ticket:nth-child(3n) { --c: #a9dcff; }
+.ticket[data-off] { --c: #e9e8ed; }
+/* Perforation, with a hole punched top and bottom. */
+.ticket::before { content: ''; position: absolute; top: 14px; bottom: 14px; left: 111px; border-left: 3px dotted var(--ink); opacity: 0.55; }
+.stub::before, .stub::after { content: ''; position: absolute; left: 102px; width: 20px; height: 10px; background: var(--paper); }
+.stub::before { top: 0; border-radius: 0 0 20px 20px; }
+.stub::after { bottom: 0; border-radius: 20px 20px 0 0; }
+.stub { display: grid; place-content: center; justify-items: center; padding: 12px 8px; font-weight: 700; }
+.stub .display, .stub > span:first-child { font-size: 27px; font-stretch: 88%; }
+.body { padding: 16px 16px 14px 20px; display: grid; justify-items: start; gap: 4px; }
+.body h3 { font-size: 18px; line-height: 1.25; }
+.best { background: var(--ink); color: #fff; font-weight: 750; font-size: 13px; padding: 3px 10px; border-radius: 99px; }
+.code { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; margin: 4px 0; border: 2px dashed var(--ink); border-radius: 10px; font-weight: 800; letter-spacing: 0.03em; }
+.code:hover { background: rgb(255 255 255 / 0.5); }
+.small { font-size: 14px; }
+.body summary { min-height: 44px; display: flex; align-items: center; font-weight: 650; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.body summary::-webkit-details-marker { display: none; }
+.body details ul { font-size: 14px; padding: 0 0 8px 18px; list-style: disc; }
+.apply { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.reason { font-weight: 750; color: var(--bad); }
+@media (min-width: 860px) { .list { grid-template-columns: 1fr 1fr; align-items: start; } }
