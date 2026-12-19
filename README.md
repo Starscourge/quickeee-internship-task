@@ -8,6 +8,16 @@ A shop for pre-owned history, stocked by time travellers. Browse relics, fill a 
 
 Nothing is for sale. The objects are real and photographed by museums; the brands, prices and payments are made up.
 
+## Screens
+
+| | Desktop (1440px) | Mobile (360px) |
+| --- | --- | --- |
+| **Product listing** | <img src="docs/screenshots/desktop-1-listing.png" width="560" alt="Product listing on a desktop"> | <img src="docs/screenshots/mobile-1-listing.png" width="180" alt="Product listing on a phone"> |
+| **Coupons** | <img src="docs/screenshots/desktop-2-coupons.png" width="560" alt="Coupons on a desktop"> | <img src="docs/screenshots/mobile-2-coupons.png" width="180" alt="Coupons on a phone"> |
+| **Bag** | <img src="docs/screenshots/desktop-3-bag.png" width="560" alt="Bag on a desktop"> | <img src="docs/screenshots/mobile-3-bag.png" width="180" alt="Bag on a phone"> |
+| **Checkout** | <img src="docs/screenshots/desktop-4-checkout.png" width="560" alt="Checkout on a desktop"> | <img src="docs/screenshots/mobile-4-checkout.png" width="180" alt="Checkout on a phone"> |
+| **Payment success** | <img src="docs/screenshots/desktop-5-success.png" width="560" alt="Payment success on a desktop"> | <img src="docs/screenshots/mobile-5-success.png" width="180" alt="Payment success on a phone"> |
+
 ## Run it
 
 ```bash
