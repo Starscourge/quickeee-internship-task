@@ -1,0 +1,42 @@
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.tile {
+  position: relative; flex: 1 0 auto; aspect-ratio: 1 / 1.12; border-radius: var(--radius); background: var(--era); color: var(--on-era);
+  cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+/* Relics are a little too big for their tile on purpose. */
+.cutout {
+  position: absolute; left: 4%; top: -5%; width: 92%; height: 104%; object-fit: contain;
+  filter: drop-shadow(0 12px 10px rgb(0 0 0 / 0.3)); transition: transform 0.5s var(--ease), opacity 0.25s;
+}
+.card:nth-child(3n + 1) .cutout { transform: rotate(-5deg); }
+.card:nth-child(3n + 2) .cutout { transform: rotate(4deg); }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; transition: opacity 0.3s; }
+.tile[data-photo] .photo { opacity: 1; }
+.tile[data-photo] .cutout { opacity: 0; }
+@media (hover: hover) {
+  .tile:hover .photo { opacity: 1; transition-delay: 0.12s; }
+  .tile:hover .cutout { opacity: 0; transform: scale(1.12) rotate(0deg); transition-delay: 0s, 0.12s; }
+}
+.year { position: absolute; left: 10px; bottom: 8px; padding: 2px 8px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; }
+.wish {
+  position: absolute; z-index: 1; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+}
+.wish::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: 50%; background: #fff; }
+.wish[aria-pressed='true'] { color: #c8102e; }
+.brand { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.card h2 { font-size: 16px; line-height: 1.25; }
+.name { text-align: left; font-size: 16px; font-weight: 700; line-height: 1.25; padding: 2px 0 4px; min-height: 24px; }
+.name:hover { text-decoration: underline; }
+.foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.add {
+  min-height: 44px; padding: 0 16px 0 12px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; transition: transform 0.2s var(--ease);
+}
+.add:hover { transform: translateY(-2px); }
+@media (max-width: 559px) { .add { width: 100%; } }
+
+.skeleton .tile { background: #e6e5ea; }
+.skeleton span { height: 14px; margin-top: 10px; border-radius: 6px; background: #e6e5ea; width: 80%; }
+.skeleton span:last-child { width: 45%; height: 20px; }
+.skeleton > * { animation: pulse 1s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.45; } }
