@@ -1,0 +1,33 @@
+.page { max-width: 600px; margin: 0 auto; padding: 24px var(--gutter) 48px; display: grid; gap: 24px; }
+.top { text-align: center; display: grid; justify-items: center; gap: 6px; }
+.top h1 { font-size: 30px; line-height: 1.2; font-weight: 800; }
+.muted { color: var(--muted); }
+.mark { width: 128px; height: 128px; margin-bottom: 8px; animation: settle 0.4s 1s var(--ease); }
+.mark * { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.mark .face { stroke: #e1e0e6; }
+/* The hand goes once round the clock, then the face fills and gives way to a tick. */
+.mark .ring { stroke: var(--good); stroke-dasharray: 1; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 60px 60px; fill: var(--good); animation: draw 0.9s cubic-bezier(0.6, 0, 0.3, 1), flood 0.25s 0.9s backwards; }
+.mark .hand { stroke: var(--ink); transform-origin: 60px 60px; opacity: 0; animation: round 0.9s cubic-bezier(0.6, 0, 0.3, 1); }
+.mark .tick { stroke: #fff; stroke-dasharray: 1; animation: draw 0.3s 1.05s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes flood { from { fill: transparent; } }
+@keyframes round { from { transform: rotate(0); opacity: 1; } to { transform: rotate(360deg); opacity: 1; } }
+@keyframes settle { 40% { transform: scale(1.1); } }
+.eta { padding: 16px 18px; border-radius: 14px; background: #dff5e8; }
+.eta > p:first-child { font-size: 18px; }
+.eta .muted { color: #2f4d3e; font-size: 14px; }
+.facts { border: 1.5px solid var(--line); border-radius: 14px; padding: 4px 18px; }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; }
+.facts > div + div { border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 700; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.page h2 { font-size: 19px; margin-bottom: 12px; }
+.items { display: grid; gap: 12px; }
+.items li { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; font-weight: 650; line-height: 1.3; }
+.items small { display: block; color: var(--muted); font-weight: 400; font-size: 14px; }
+.items b { font-variant-numeric: tabular-nums; }
+.thumb { width: 56px; height: 56px; border-radius: 10px; background: var(--era); display: grid; place-items: center; }
+.thumb img { width: 46px; height: 50px; object-fit: contain; }
+.saved { margin-top: 14px; color: var(--good); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions .ghost, .actions button:not(:first-child) { flex: 1 1 160px; }
