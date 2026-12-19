@@ -38,6 +38,8 @@ npm run dev
 - The bag empties as soon as payment succeeds, so going Back can't place the order twice.
 - The bag, coupon, wishlist, addresses and last order are kept in local storage. Card details, CVVs and typed UPI IDs are kept in memory only, except that a UPI ID used to pay appears on that order's receipt.
 
+The thinking behind the design, the trade-offs and what I would improve are in [the design notes](docs/DESIGN.md).
+
 ## Structure
 
 ```
