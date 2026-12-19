@@ -1,0 +1,1 @@
+{ "rewrites": [{ "source": "/((?!assets/|relics/).*)", "destination": "/index.html" }] }
