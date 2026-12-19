@@ -1,0 +1,10 @@
+.logo {
+  font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: clamp(19px, 5.4vw, 26px);
+  letter-spacing: -0.03em; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+/* The letter stays in the text for assistive tech; the clock is drawn over it. */
+.o { position: relative; display: inline-block; width: 0.78em; color: transparent; }
+.clock { position: absolute; left: 0.03em; bottom: 0.42em; width: 0.72em; height: 0.72em; color: var(--on-page, var(--ink)); }
+.hand { transform-origin: 10px 10px; animation: tick 60s steps(60) infinite; }
+@keyframes tick { to { transform: rotate(360deg); } }

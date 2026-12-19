@@ -1,0 +1,4 @@
+.rows { display: grid; gap: 8px; font-variant-numeric: tabular-nums; }
+.rows > div { display: flex; justify-content: space-between; gap: 16px; }
+.good dd { color: var(--good); font-weight: 650; }
+.total { border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 12px; font-size: 19px; font-weight: 800; }

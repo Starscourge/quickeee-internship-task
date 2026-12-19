@@ -1,0 +1,5 @@
+.notice { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 40px 16px 64px; max-width: 520px; margin: 0 auto; }
+.notice img { height: clamp(180px, 34vh, 300px); width: auto; object-fit: contain; animation: bob 4s ease-in-out infinite alternate; }
+.notice h2 { font-size: clamp(28px, 8vw, 44px); }
+.notice p { color: var(--muted); margin-bottom: 8px; }
+@keyframes bob { from { transform: rotate(-5deg); } to { transform: translateY(-10px) rotate(5deg); } }

@@ -1,0 +1,9 @@
+.field { min-width: 0; }
+.field label { display: block; font-size: 14px; font-weight: 650; margin-bottom: 4px; }
+.box { position: relative; }
+.box input { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid var(--field); border-radius: 10px; background: var(--paper); font-variant-numeric: tabular-nums; }
+.box input[aria-invalid='true'] { border-color: var(--bad); }
+.after { position: absolute; right: 12px; top: 0; height: 48px; display: grid; place-items: center; font-size: 14px; font-weight: 750; pointer-events: none; }
+.error, .hint { font-size: 14px; margin-top: 4px; line-height: 1.35; }
+.error { color: var(--bad); font-weight: 600; }
+.hint { color: var(--muted); }

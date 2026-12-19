@@ -1,0 +1,6 @@
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-variant-numeric: tabular-nums; }
+.price strong { font-size: 18px; font-weight: 800; }
+.price s { color: var(--muted); font-size: 14px; }
+.off { color: var(--good); font-weight: 750; font-size: 14px; }
+.large strong { font-size: 26px; }
+.large s, .large .off { font-size: 16px; }

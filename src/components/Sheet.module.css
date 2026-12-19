@@ -1,0 +1,21 @@
+.backdrop {
+  position: fixed; inset: 0 0 var(--footer-h); z-index: 60; background: rgb(21 19 15 / 0.55);
+  display: grid; align-items: end; justify-items: center; animation: fade 0.2s;
+}
+.panel {
+  width: 100%; max-height: 92%; overflow: auto; overscroll-behavior: contain; background: var(--paper);
+  border-radius: 22px 22px 0 0; padding: 0 var(--gutter) 20px; animation: rise 0.35s var(--ease); outline: none; box-shadow: none;
+}
+.head {
+  position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 12px 0 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.head h2 { font-size: 20px; line-height: 1.2; font-weight: 750; }
+.close { width: 48px; height: 48px; margin-right: -12px; display: grid; place-items: center; border-radius: 50%; flex: none; }
+.close:hover { background: var(--mist); }
+@media (min-width: 720px) {
+  .backdrop { align-items: center; }
+  .panel { width: min(560px, 92vw); border-radius: 22px; padding: 0 28px 28px; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(60px); opacity: 0; } }

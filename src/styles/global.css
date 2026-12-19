@@ -1,0 +1,88 @@
+:root {
+  --ink: #15130f;
+  --paper: #ffffff;
+  --mist: #f1f1f4;
+  --line: #d5d4da;
+  --field: #85838c;
+  --muted: #5c5a63;
+  --good: #0b6b41;
+  --bad: #b3172b;
+
+  --display: 'Anybody Variable', 'Hanken Grotesk Variable', sans-serif;
+  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --header-h: 60px;
+  --footer-h: calc(34px + env(safe-area-inset-bottom, 0px));
+  --gutter: clamp(16px, 4vw, 48px);
+  --radius: 14px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --era: #a9dcff;
+  --on-era: var(--ink);
+}
+
+/* Era colours. Set data-era on anything to recolour everything inside it. */
+[data-era='egypt'] { --era: #1f3fd6; --on-era: #fff; }
+[data-era='classical'] { --era: #ff6a1f; --on-era: #15130f; }
+[data-era='andes'] { --era: #f2b705; --on-era: #15130f; }
+[data-era='medieval'] { --era: #0b7a4b; --on-era: #fff; }
+[data-era='edo'] { --era: #e0243a; --on-era: #fff; }
+[data-era='gilded'] { --era: #ff9ec7; --on-era: #15130f; }
+[data-era='now'] { --era: #a9dcff; --on-era: #15130f; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: calc(var(--header-h) + 16px) 0 calc(var(--footer-h) + 110px); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; text-underline-offset: 3px; }
+summary { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+main:focus, h1:focus { outline: none; box-shadow: none; }
+
+.display { font-family: var(--display); font-weight: 850; font-stretch: 125%; line-height: 0.95; letter-spacing: -0.02em; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { background: #dddce2; color: #5c5a63; }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn.block { width: 100%; }
+.link { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Moving between screens: a clock hand sweeps the next one in. */
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+@keyframes sweep { from { --sweep: 0deg; } to { --sweep: 360deg; } }
+@keyframes fade-in { from { opacity: 0; } }
+.site-footer { view-transition-name: site-footer; }
+::view-transition-group(site-footer) { z-index: 10; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: sweep 0.6s cubic-bezier(0.5, 0, 0.2, 1) both;
+  mask-image: conic-gradient(#000 var(--sweep), transparent 0);
+}
+html[data-calm]::view-transition-new(root) { animation: fade-in 0.2s both; mask-image: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  ::view-transition-new(root) { animation: none; mask-image: none; }
+}

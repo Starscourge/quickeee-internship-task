@@ -1,0 +1,15 @@
+.header {
+  position: sticky; top: 0; z-index: 30; height: var(--header-h); padding: 0 calc(var(--gutter) - 4px) 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--page, var(--paper)); color: var(--on-page, var(--ink)); transition: background 0.45s, color 0.3s;
+}
+.nav { display: flex; gap: 4px; }
+.icon { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+.icon:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.count {
+  position: absolute; top: 2px; right: 0; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 99px;
+  display: grid; place-items: center; background: var(--ink); color: #fff; box-shadow: 0 0 0 2px #fff;
+  font-size: 12px; font-weight: 800; line-height: 1; animation: bump 0.45s var(--ease);
+}
+.secure { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; color: var(--good); }
+@keyframes bump { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } }
