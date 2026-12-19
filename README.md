@@ -2,6 +2,8 @@
 
 A shop for pre-owned history, stocked by time travellers. Browse relics, fill a bag, find a coupon, pay (pretend) and get a receipt.
 
+**Live: https://second-hand-relics.vercel.app**
+
 ![The product grid on a desktop](docs/listing.png)
 
 Nothing is for sale. The objects are real and photographed by museums; the brands, prices and payments are made up.
