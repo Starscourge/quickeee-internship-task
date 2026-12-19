@@ -29,6 +29,6 @@ Second Hand sells used goods collected by time travellers. The name means both p
 - **Test with real people,** starting with whether first-time visitors realise the dial filters the shop.
 - **A page for each relic,** with zoom, its real history and a link that can be shared.
 - **Show the three versions properly.** They share one photo with a colour adjustment, and only in the sheet. Each deserves its own image.
-- **Load less.** The app ships as one file of about 170 KB compressed, and every screen size gets the same image files. I would split the code by screen and serve smaller images to phones.
+- **Load less.** All five screens arrive together in one script of about 170 KB compressed, and every screen size gets the same image files. I would split the code by screen and serve smaller images to phones.
 - **Finish addresses.** You can add and choose them, but not edit or delete them.
 - **Test more browsers.** The automated tests run in Chromium only. I would add Safari and Firefox.
